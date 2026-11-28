@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="chassis" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c2d35"/>
+      <stop offset="100%" stop-color="#121316"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3d17c"/>
+      <stop offset="50%" stop-color="#d4a347"/>
+      <stop offset="100%" stop-color="#8c651f"/>
+    </linearGradient>
+    <radialGradient id="jewel" cx="40%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#ff9944"/>
+      <stop offset="60%" stop-color="#dd4400"/>
+      <stop offset="100%" stop-color="#661100"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer Chassis -->
+  <rect x="16" y="32" width="480" height="448" rx="24" fill="url(#chassis)" stroke="#0a0a0d" stroke-width="12"/>
+  
+  <!-- Corner Protectors -->
+  <path d="M16 80 L80 16" stroke="#555" stroke-width="8"/>
+  <path d="M496 80 L432 16" stroke="#555" stroke-width="8"/>
+  <path d="M16 432 L80 496" stroke="#555" stroke-width="8"/>
+  <path d="M496 432 L432 496" stroke="#555" stroke-width="8"/>
+
+  <!-- Gold Faceplate -->
+  <rect x="40" y="64" width="432" height="180" rx="10" fill="url(#gold)" stroke="#38290f" stroke-width="6"/>
+
+  <!-- Jewel Lamp -->
+  <circle cx="85" cy="115" r="22" fill="url(#jewel)" stroke="#222" stroke-width="4"/>
+  <circle cx="80" cy="110" r="7" fill="#fff" opacity="0.6"/>
+
+  <!-- Knobs on Faceplate -->
+  <g transform="translate(150, 115)">
+    <circle cx="0" cy="0" r="28" fill="#151515" stroke="#333" stroke-width="4"/>
+    <line x1="0" y1="-8" x2="0" y2="-24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(230, 115)">
+    <circle cx="0" cy="0" r="28" fill="#151515" stroke="#333" stroke-width="4"/>
+    <line x1="0" y1="-8" x2="14" y2="-20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(310, 115)">
+    <circle cx="0" cy="0" r="28" fill="#151515" stroke="#333" stroke-width="4"/>
+    <line x1="0" y1="-8" x2="-14" y2="-20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(390, 115)">
+    <circle cx="0" cy="0" r="28" fill="#151515" stroke="#333" stroke-width="4"/>
+    <line x1="0" y1="-8" x2="18" y2="-12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Lower Speaker Grille / Tolex Section -->
+  <rect x="40" y="260" width="432" height="188" rx="8" fill="#0d0e12" stroke="#222" stroke-width="4"/>
+
+  <!-- Lightning Bolt Guitar Emblem -->
+  <polygon points="270,285 220,355 255,355 235,425 295,345 260,345" fill="url(#gold)" stroke="#fff" stroke-width="2"/>
+</svg>

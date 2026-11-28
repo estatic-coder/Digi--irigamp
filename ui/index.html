@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOLTARA Studio — Shape Your Sound.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- Top Studio Bar -->
+        <header id="top-bar">
+            <div class="brand">
+                <div class="brand-lockup">
+                    <svg class="volt-logo-svg" viewBox="0 0 44 36" width="38" height="31" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="voltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffb84d"/>
+                                <stop offset="55%" stop-color="#ff8c1a"/>
+                                <stop offset="100%" stop-color="#e05600"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="1" y="1" width="42" height="34" rx="7" fill="#0d0f13" stroke="#343b48" stroke-width="1.5"/>
+                        <rect class="volt-wave-bar vb1" x="6"  y="15" width="2.5" height="6"  rx="1.2" fill="#ff981a" opacity="0.55"/>
+                        <rect class="volt-wave-bar vb2" x="10" y="11" width="2.5" height="14" rx="1.2" fill="#ff981a" opacity="0.8"/>
+                        <path d="M16 9 L21.5 25 L26.5 9 L23.5 9 L21.5 16.5 L19.2 9 Z" fill="#f4f5f7"/>
+                        <path d="M26.5 7 L22.5 18 L26 18 L23.8 29 L31.5 15 L27.6 15 Z" fill="url(#voltGrad)"/>
+                        <rect class="volt-wave-bar vb3" x="33" y="10" width="2.5" height="16" rx="1.2" fill="#ff981a" opacity="0.85"/>
+                        <rect class="volt-wave-bar vb4" x="37" y="14" width="2.5" height="8"  rx="1.2" fill="#ff981a" opacity="0.55"/>
+                    </svg>
+                    <div class="brand-text">
+                        <div class="brand-title-row">
+                            <span class="brand-logo">VOLTARA</span>
+                            <span class="studio-tag">STUDIO</span>
+                        </div>
+                        <span class="brand-subtitle">SHAPE YOUR SOUND. // iRIG + MIDI</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hardware-pill" id="hw-pill">
+                <span class="status-dot orange" id="hw-status-dot"></span>
+                <span id="hw-status-text">Initializing PipeWire Engine...</span>
+            </div>
+
+            <div class="meter-group">
+                <div class="meter-container">
+                    <span class="meter-label">IN</span>
+                    <div class="meter-bar-bg"><div class="meter-bar-fill" id="meter-in-fill"></div></div>
+                    <span class="meter-val" id="meter-in-val">-96.0</span>
+                    <span class="clip-led" id="clip-in-led">CLIP</span>
+                </div>
+                <div class="meter-container">
+                    <span class="meter-label">OUT</span>
+                    <div class="meter-bar-bg"><div class="meter-bar-fill" id="meter-out-fill"></div></div>
+                    <span class="meter-val" id="meter-out-val">-96.0</span>
+                    <span class="clip-led" id="clip-out-led">CLIP</span>
+                </div>
+            </div>
+
+            <div class="preset-quick-bar">
+                <label>RIG:</label>
+                <select id="preset-dropdown">
+                    <option value="0">1. Clean Fender Chime</option>
+                    <option value="1">2. Texas Blues Breakup</option>
+                    <option value="2">3. 1959 British Plexi</option>
+                    <option value="3">4. JCM800 Roar</option>
+                    <option value="4">5. AC30 Chime & Chorus</option>
+                    <option value="5">6. Soldano SLO Lead</option>
+                    <option value="6">7. Modern Metal 5150</option>
+                    <option value="7">8. Ambient Dreamscape</option>
+                    <option value="8">9. Jazz Hollowbody Clean</option>
+                    <option value="9">10. Funk Auto-Wah Groove</option>
+                    <option value="10">11. Stoner Fuzz Wall</option>
+                    <option value="11">12. 80s Chorus Lead</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Real-Time 3.5mm Audio Jack Hardware Diagnostic Banner -->
+        <div id="jack-banner" class="jack-banner warn">
+            <span id="jack-banner-text">Checking 3.5mm Audio Jack (Realtek ALC294)...</span>
+            <div style="display:flex; gap:8px;">
+                <button id="btn-fb-guard" class="small-btn active-guard">🛡️ iRig Anti-Feedback: ON</button>
+                <button id="btn-calibrate-gate" class="small-btn">Calibrate Noise Gate</button>
+                <button id="btn-refresh-hw" class="small-btn">Refresh Hardware</button>
+            </div>
+        </div>
+
+        <!-- VOLTARA Signal Flow Module Selector -->
+        <nav id="nav-tabs" class="amplitube-flow-nav">
+            <button class="tab-btn" data-tab="tab-tuner">🎯 UltraTuner</button>
+            <span class="flow-arrow">➔</span>
+            <button class="tab-btn" data-tab="tab-pedals">🎛️ Stomps &amp; Rack FX</button>
+            <span class="flow-arrow">➔</span>
+            <button class="tab-btn active" data-tab="tab-amp">⚡ Amplifier Head</button>
+            <span class="flow-arrow">➔</span>
+            <button class="tab-btn" data-tab="tab-cab">🔊 Dual-Mic Cab Room</button>
+            <span class="flow-arrow">➔</span>
+            <button class="tab-btn" data-tab="tab-chain">⛓️ Signal Chain</button>
+            <span class="flow-arrow">|</span>
+            <button class="tab-btn" data-tab="tab-record">🔁 Looper, Tracks &amp; Rec</button>
+            <button class="tab-btn" data-tab="tab-presets">💾 Presets</button>
+            <button class="tab-btn" data-tab="tab-audio">⚙️ Audio I/O</button>
+        </nav>
+
+        <main id="main-content">
+            <!-- Screen 1: Full-Viewport Amplifier Head + Matched Speaker Cabinet Stack -->
+            <section id="tab-amp" class="tab-pane active">
+                <div class="amp-stack-layout">
+                    <div class="amp-head-chassis skin-0" id="amp-chassis">
+                        <div class="corner-plate tl"></div><div class="corner-plate tr"></div>
+                        <div class="corner-plate bl"></div><div class="corner-plate br"></div>
+                        <div class="amp-head-top">
+                            <div style="display:flex; align-items:center; gap:14px;">
+                                <div class="jewel-lamp active" id="amp-power-jewel" title="Click to toggle Amp Head Bypass" style="cursor:pointer;"></div>
+                                <div class="tube-window" title="Dual Vacuum Preamp &amp; Power Tubes">
+                                    <div class="vacuum-tube"><div class="tube-filament" id="tube-fil-1"></div></div>
+                                    <div class="vacuum-tube"><div class="tube-filament" id="tube-fil-2"></div></div>
+                                    <div class="vacuum-tube"><div class="tube-filament tube-sub-glow"></div></div>
+                                    <div class="vacuum-tube"><div class="tube-filament tube-sub-glow"></div></div>
+                                </div>
+                                <div>
+                                    <div id="amp-badge-title" style="font-weight:900; letter-spacing:1.6px; color:#f4cd7c; font-size:1.18rem;">FENDER TWIN REVERB (CLEAN)</div>
+                                    <div style="font-size:0.76rem; color:#9da3b3; margin-top:2px;">Power Tubes:
+                                        <select id="power-tube-select" style="background:#120f0c; color:#e5b158; border:1px solid #4e3d2b; border-radius:4px; padding:2px 8px; font-size:0.75rem;">
+                                            <option value="0">6L6 (American Clean / Tight High-Gain)</option>
+                                            <option value="1">EL34 (British Midrange Crunch)</option>
+                                            <option value="2">EL84 (Class-A Vox Chime)</option>
+                                            <option value="3">6V6 (Tweed Warm Sag)</option>
+                                        </select>
+                                        <label style="margin-left:12px; cursor:pointer; color:#f0e3ca;"><input type="checkbox" id="amp-enable-check" checked> Amp Active</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="model-selector-bar">
+                                <span class="section-title">AMP MODEL:</span>
+                                <div class="btn-group" id="amp-models-group">
+                                    <button class="model-btn active" data-model="0">Clean</button>
+                                    <button class="model-btn" data-model="1">Blues</button>
+                                    <button class="model-btn" data-model="2">Crunch</button>
+                                    <button class="model-btn" data-model="3">Classic OD</button>
+                                    <button class="model-btn" data-model="4">British</button>
+                                    <button class="model-btn" data-model="5">High Gain</button>
+                                    <button class="model-btn" data-model="6">Modern Metal</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="amp-faceplate" id="amp-faceplate">
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-gain" data-param="gain" data-val="3.0" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">GAIN</span>
+                                <span class="knob-val" id="val-gain">3.0</span>
+                            </div>
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-bass" data-param="bass" data-val="5.0" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">BASS</span>
+                                <span class="knob-val" id="val-bass">5.0</span>
+                            </div>
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-mid" data-param="mid" data-val="5.0" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">MID</span>
+                                <span class="knob-val" id="val-mid">5.0</span>
+                            </div>
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-treble" data-param="treble" data-val="6.0" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">TREBLE</span>
+                                <span class="knob-val" id="val-treble">6.0</span>
+                            </div>
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-presence" data-param="presence" data-val="5.5" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">PRESENCE</span>
+                                <span class="knob-val" id="val-presence">5.5</span>
+                            </div>
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-master" data-param="master" data-val="6.5" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">MASTER</span>
+                                <span class="knob-val" id="val-master">6.5</span>
+                            </div>
+                            <div class="knob-container">
+                                <div class="knob-wrapper"><div class="knob-dial-ring"></div><div class="knob" id="knob-volume" data-param="volume" data-val="6.5" data-min="0" data-max="10"><div class="knob-pointer"></div></div></div>
+                                <span class="knob-title">VOLUME</span>
+                                <span class="knob-val" id="val-volume">6.5</span>
+                            </div>
+                        </div>
+
+                        <div class="scope-container">
+                            <canvas id="scope-canvas" width="1400" height="110"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Integrated Lower Speaker Cabinet + Studio Quick-Rack Deck -->
+                    <div class="amp-lower-stack">
+                        <div class="amp-cabinet-deck" id="amp-cab-deck-click" title="Click to open Dual-Mic Cab Room">
+                            <div class="corner-plate tl"></div><div class="corner-plate tr"></div>
+                            <div class="corner-plate bl"></div><div class="corner-plate br"></div>
+                            <div class="cab-deck-header">
+                                <span class="brass-plaque" id="amp-stage-cab-name">CABINET: 1x12_deluxe_clean.wav</span>
+                                <span class="cab-mic-tag" id="amp-stage-mic-badge">DUAL MIC: SM57 + R121</span>
+                            </div>
+                            <div class="cab-deck-grille">
+                                <div class="stage-cones" id="amp-stage-cones">
+                                    <div class="speaker-cone stage-cone"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="amp-stage-rack">
+                            <div class="stage-rack-header">
+                                <span>STAGE STOMPBOX &amp; FX RACK</span>
+                                <button class="small-btn" id="btn-open-pedals">Open Full Pedalboard ➔</button>
+                            </div>
+                            <div class="quick-stomp-grid" id="amp-quick-stomps"></div>
+                            <div class="stage-rack-footer">
+                                <button class="small-btn" id="btn-stage-open-cab">🔊 Dual-Mic Cab Room</button>
+                                <button class="small-btn" id="btn-stage-open-audio">⚙️ Audio I/O &amp; Calibrate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 2: Pre-Amp Stomp Floorboard + Post-Amp 19" Rack FX -->
+            <section id="tab-pedals" class="tab-pane">
+                <div class="pedalboard-container" style="margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h3 style="color:#e5b158; font-size:0.9rem; letter-spacing:1px;">PRE-AMP STOMPBOX FLOORBOARD</h3>
+                        <span style="font-size:0.75rem; color:#8b929e;">Drag knobs vertically to adjust | Click metallic footswitch to engage</span>
+                    </div>
+                    <div class="pedal-grid" id="pedal-grid-pre"></div>
+                </div>
+                <div class="pedalboard-container" style="background:#14161d; border-color:#262c3a;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h3 style="color:#5dade2; font-size:0.9rem; letter-spacing:1px;">19" STUDIO POST-AMP RACK FX</h3>
+                        <button id="btn-tap-tempo" class="small-btn">⏱️ TAP TEMPO (Sync Delay &amp; Metro)</button>
+                    </div>
+                    <div class="pedal-grid" id="pedal-grid-post"></div>
+                </div>
+            </section>
+
+            <!-- Screen 3: Interactive Signal Chain -->
+            <section id="tab-chain" class="tab-pane">
+                <div class="panel-box">
+                    <h2>Interactive Signal Chain Routing</h2>
+                    <p style="color:#9ba1ae; font-size:0.85rem; margin-bottom:12px;">
+                        Arrange stompboxes &amp; rack FX before or after the Amplifier + Dual-Mic Cabinet Room, or click any module name to bypass.
+                    </p>
+                    <div style="margin-bottom:12px; display:flex; align-items:center; gap:12px;">
+                        <label style="font-size:0.85rem; color:#ccc;">Modules Before Amplifier:</label>
+                        <input type="range" id="amp-split-slider" min="0" max="12" value="7">
+                        <span id="amp-split-val" style="font-family:monospace; color:var(--accent-gold);">7 Pre / 5 Post</span>
+                    </div>
+                    <div class="signal-chain-flow" id="signal-chain-flow"></div>
+                </div>
+            </section>
+
+            <!-- Screen 4: Dual-Mic Cab Room -->
+            <section id="tab-cab" class="tab-pane">
+                <div class="panel-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                        <h2 style="margin-bottom:0;">Dual-Mic Cabinet &amp; Room Studio</h2>
+                        <label class="toggle-container" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                            <input type="checkbox" id="cab-bypass-check">
+                            <strong>Bypass Cabinet Simulation</strong>
+                        </label>
+                    </div>
+
+                    <div class="cab-room-grid">
+                        <div class="cab-stage-box">
+                            <div class="cab-grille" id="cab-grille-visual">
+                                <div class="cone-grid" id="cab-cones"><div class="speaker-cone"></div></div>
+                                <div class="mic-capsule" id="mic1-capsule-visual"><span id="mic1-capsule-label">M1: SM57</span></div>
+                                <div class="mic-capsule mic2" id="mic2-capsule-visual"><span id="mic2-capsule-label">M2: R121</span></div>
+                            </div>
+                            <div style="font-size:0.78rem; color:#9ba1ae; margin-top:10px; text-align:center;" id="loaded-ir-name">
+                                Active IR: 1x12_deluxe_clean.wav
+                            </div>
+                            <div style="margin-top:10px; text-align:center;">
+                                <button id="btn-import-ir" class="small-btn" style="width:100%;">📂 Import 3rd-Party .WAV IR...</button>
+                            </div>
+                        </div>
+
+                        <div class="cab-controls-col">
+                            <h3 style="font-size:0.88rem; color:#ccc; margin-bottom:6px;">Speaker Cabinet (FIR Impulse Response):</h3>
+                            <div class="cab-list" id="cab-list" style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                                <div class="cab-item" data-ir="0">Mesa Rectifier 4x12 (V30)</div>
+                                <div class="cab-item" data-ir="1">Marshall 1960 4x12 (Greenback)</div>
+                                <div class="cab-item" data-ir="2">Vox AC30 2x12 (Alnico Blue)</div>
+                                <div class="cab-item active" data-ir="3">Fender Deluxe 1x12 (Jensen)</div>
+                                <div class="cab-item" data-ir="4" style="grid-column:span 2;">Modern Metal Oversized 4x12 (Tight Scooped V30)</div>
+                            </div>
+
+                            <div class="dual-mic-panels">
+                                <div class="mic-subpanel">
+                                    <h4 style="color:#e5b158; margin-bottom:8px;">🎙️ Mic 1 (Primary)</h4>
+                                    <select id="cab-m1-type" class="dark-sel">
+                                        <option value="0">Shure SM57 Dynamic</option>
+                                        <option value="1">Royer R121 Ribbon</option>
+                                        <option value="2">Neumann U87 Condenser</option>
+                                        <option value="3">Sennheiser MD421</option>
+                                    </select>
+                                    <label>Cone Axis: <span id="m1-axis-v">25%</span></label>
+                                    <input type="range" id="cab-m1-axis" min="0" max="1" step="0.01" value="0.25">
+                                    <label>Distance: <span id="m1-dist-v">20%</span></label>
+                                    <input type="range" id="cab-m1-dist" min="0" max="1" step="0.01" value="0.20">
+                                    <label>Blend Level: <span id="m1-lvl-v">85%</span></label>
+                                    <input type="range" id="cab-m1-lvl" min="0" max="1" step="0.01" value="0.85">
+                                    <label>Stereo Pan: <span id="m1-pan-v">-0.15</span></label>
+                                    <input type="range" id="cab-m1-pan" min="-1" max="1" step="0.05" value="-0.15">
+                                </div>
+
+                                <div class="mic-subpanel" style="border-color:#2c4d63;">
+                                    <h4 style="color:#5dade2; margin-bottom:8px;">🎙️ Mic 2 (Blend)</h4>
+                                    <select id="cab-m2-type" class="dark-sel">
+                                        <option value="0">Shure SM57 Dynamic</option>
+                                        <option value="1" selected>Royer R121 Ribbon</option>
+                                        <option value="2">Neumann U87 Condenser</option>
+                                        <option value="3">Sennheiser MD421</option>
+                                    </select>
+                                    <label>Cone Axis: <span id="m2-axis-v">55%</span></label>
+                                    <input type="range" id="cab-m2-axis" min="0" max="1" step="0.01" value="0.55">
+                                    <label>Distance: <span id="m2-dist-v">35%</span></label>
+                                    <input type="range" id="cab-m2-dist" min="0" max="1" step="0.01" value="0.35">
+                                    <label>Blend Level: <span id="m2-lvl-v">45%</span></label>
+                                    <input type="range" id="cab-m2-lvl" min="0" max="1" step="0.01" value="0.45">
+                                    <label>Stereo Pan: <span id="m2-pan-v">+0.20</span></label>
+                                    <input type="range" id="cab-m2-pan" min="-1" max="1" step="0.05" value="0.20">
+                                </div>
+                            </div>
+
+                            <div class="setting-item" style="margin-top:10px;">
+                                <label>Studio Room Ambience Width: <span id="cab-room-val">18%</span></label>
+                                <input type="range" id="cab-room-mix" min="0" max="1" step="0.01" value="0.18">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 5: Presets -->
+            <section id="tab-presets" class="tab-pane">
+                <div class="panel-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:8px;">
+                        <h2 style="margin-bottom:0;">VOLTARA Preset Library (12 Rigs)</h2>
+                        <div style="display:flex; gap:8px;">
+                            <button id="btn-save-preset" class="small-btn">💾 Save to Current Slot</button>
+                            <button id="btn-export-rig" class="small-btn">📤 Export .voltara</button>
+                            <button id="btn-import-rig" class="small-btn">📥 Import .voltara</button>
+                        </div>
+                    </div>
+                    <div class="preset-grid" id="preset-full-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px;"></div>
+                </div>
+            </section>
+
+            <!-- Screen 6: UltraTuner -->
+            <section id="tab-tuner" class="tab-pane">
+                <div class="panel-box tuner-box">
+                    <h2>UltraTuner (Chromatic + Guitar String Guide)</h2>
+                    <div style="margin-bottom:14px; display:flex; gap:8px; align-items:center;">
+                        <label style="font-size:0.85rem; color:#ccc;">Target Tuning:</label>
+                        <select id="tuner-mode-sel" class="dark-sel" style="width:auto;">
+                            <option value="E2 A2 D3 G3 B3 E4">E Standard (E A D G B E)</option>
+                            <option value="D2 A2 D3 G3 B3 E4">Drop D (D A D G B E)</option>
+                            <option value="D#2 G#2 C#3 F#3 A#3 D#4">Eb Half-Step Down</option>
+                            <option value="D2 G2 C3 F3 A3 D4">D Standard (D G C F A D)</option>
+                        </select>
+                    </div>
+                    <div id="tuner-string-guide" style="display:flex; gap:10px; margin-bottom:18px;"></div>
+                    <div class="tuner-dial-box">
+                        <div class="tuner-note-display" id="tuner-big-note">--</div>
+                        <div class="tuner-octave-display" id="tuner-octave">OCT: -</div>
+                        <div class="tuner-meter-arc"><div class="tuner-needle" id="tuner-needle"></div></div>
+                        <div class="tuner-readout">
+                            <span id="tuner-freq-hz">0.0 Hz</span> |
+                            <span id="tuner-cents-val">+0.0 Cents</span>
+                        </div>
+                        <div class="in-tune-indicator" id="tuner-tune-badge">WAITING FOR SIGNAL</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 7: Audio Settings -->
+            <section id="tab-audio" class="tab-pane">
+                <div class="panel-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <h2 style="margin-bottom:0;">Audio Device, 3.5 mm Headset Jack &amp; Latency Configuration</h2>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button id="btn-select-headset-jack" class="small-btn active-guard">🔌 Input Source: Built-in 3.5 mm Headset Jack</button>
+                            <button id="btn-audio-refresh" class="small-btn">🔄 Refresh Devices</button>
+                        </div>
+                    </div>
+
+                    <!-- Live Hardware & Signal Conditioning Telemetry Summary -->
+                    <div class="audio-status-strip">
+                        <div class="status-cell"><span>Capture Device</span><strong id="st-cap-dev">--</strong></div>
+                        <div class="status-cell"><span>Input Port</span><strong id="st-cap-port">--</strong></div>
+                        <div class="status-cell"><span>Output Route</span><strong id="st-play-route">--</strong></div>
+                        <div class="status-cell"><span>Codec / Status</span><strong id="st-jack-conn">--</strong></div>
+                        <div class="status-cell"><span>Format</span><strong id="st-fmt">48.0 kHz / 2ch &rarr; Mono</strong></div>
+                        <div class="status-cell"><span>RMS / Peak</span><strong id="st-lvl">-96.0 / -96.0 dBFS</strong></div>
+                        <div class="status-cell"><span>DC Offset</span><strong id="st-dc">0.0000</strong></div>
+                        <div class="status-cell"><span>Signal / Clip</span><strong id="st-clip">IDLE</strong></div>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Audio Backend Engine:</label>
+                            <select id="audio-backend-type">
+                                <option value="0" selected>PipeWire Native Duplex (Recommended / Independent I/O)</option>
+                                <option value="1">ALSA Direct Hardware (hw:X,Y Purist Bypass)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Latency Profile &amp; Rate / Buffer:</label>
+                            <div style="display:flex; gap:8px;">
+                                <select id="audio-latency-profile" style="flex:1.1;">
+                                    <option value="0">Safe (512f)</option>
+                                    <option value="1">Balanced (256f)</option>
+                                    <option value="2">Low Latency (128f)</option>
+                                    <option value="3" selected>Ultra-Low (64f)</option>
+                                    <option value="4">Custom Buffer</option>
+                                </select>
+                                <select id="audio-sample-rate" style="flex:0.9;">
+                                    <option value="44100">44.1 kHz</option>
+                                    <option value="48000" selected>48.0 kHz</option>
+                                    <option value="96000">96.0 kHz</option>
+                                </select>
+                                <select id="audio-buffer-size" style="flex:1;">
+                                    <option value="32">32f (~1.3ms nom)</option>
+                                    <option value="64" selected>64f (~2.7ms nom)</option>
+                                    <option value="128">128f (~5.3ms nom)</option>
+                                    <option value="256">256f (~10.7ms nom)</option>
+                                    <option value="512">512f (~21.3ms nom)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label>Input Capture Device (3.5 mm Jack / Mic):</label>
+                            <select id="audio-in-dev"></select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Output Playback Device &amp; Analog Jack Port:</label>
+                            <div style="display:flex; gap:8px;">
+                                <select id="audio-out-dev" style="flex:1.25;"></select>
+                                <select id="audio-out-port" style="flex:1;">
+                                    <option value="0" selected>Port: Auto (Follow Jack Sense)</option>
+                                    <option value="1">Port: Headphones (3.5mm iRig Jack)</option>
+                                    <option value="2">Port: Laptop Speakers (Unmute)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label>Digital Input Gain Trim: <span id="input-gain-val" style="color:var(--accent-gold);">0.0 dB</span></label>
+                            <input type="range" id="input-gain-slider" min="-18" max="18" value="0" step="0.5">
+                        </div>
+                        <div class="setting-item">
+                            <label>Master Output Volume: <span id="master-vol-val" style="color:var(--accent-gold);">0.0 dB</span></label>
+                            <input type="range" id="master-vol-slider" min="-30" max="6" value="0" step="0.5">
+                        </div>
+                        <div class="setting-item">
+                            <label>DSP Input Conditioning &amp; Auto-Detection:</label>
+                            <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+                                <label style="font-size:0.8rem; cursor:pointer;"><input type="checkbox" id="chk-auto-detect-jack" checked> Auto-Detect 3.5 mm Plug</label>
+                                <label style="font-size:0.8rem; cursor:pointer;"><input type="checkbox" id="chk-hum-50"> 50 Hz Hum Notch</label>
+                                <label style="font-size:0.8rem; cursor:pointer;"><input type="checkbox" id="chk-hum-60"> 60 Hz Hum Notch</label>
+                                <label style="font-size:0.8rem; cursor:pointer;" title="Safe conditioned software pass-through (keep low to avoid TRRS crosstalk)"><input type="checkbox" id="chk-direct-mon"> Direct Monitor</label>
+                            </div>
+                        </div>
+                        <div class="setting-item" style="justify-content:flex-end;">
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button id="btn-calibrate-input" class="small-btn">🎯 Calibrate iRig Input</button>
+                                <button id="btn-test-input" class="small-btn">🎸 Test Input (2s)</button>
+                                <button id="btn-test-output" class="small-btn">🔊 Test Output</button>
+                                <button id="btn-loopback-lat" class="small-btn">⏱️ Loopback Test</button>
+                                <button id="btn-apply-audio" class="small-btn" style="padding:8px 14px;">⚡ Apply Audio Settings</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive iRig Input Calibration Panel -->
+                    <div id="cal-wizard-panel" class="cal-wizard" style="display:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <strong style="color:var(--accent-gold);">🎯 Analog iRig Input Calibration Wizard</strong>
+                            <button id="btn-cal-cancel" class="small-btn">Close</button>
+                        </div>
+                        <div id="cal-wizard-msg" style="font-size:0.85rem; color:var(--accent-cream); margin-bottom:8px;">
+                            Step 1: Keep guitar strings muted so we can measure background noise floor &amp; DC bias...
+                        </div>
+                        <div class="meter-bar-bg" style="width:100%; height:10px; margin-bottom:8px;">
+                            <div id="cal-progress-fill" class="meter-bar-fill" style="width:0%;"></div>
+                        </div>
+                        <div id="cal-wizard-results" style="font-family:monospace; font-size:0.8rem; color:#9ef2bf;"></div>
+                    </div>
+
+                    <div class="setting-item" style="margin-top:12px;">
+                        <label>ALSA Preamp &amp; Jack Status:</label>
+                        <span class="badge green" id="audio-jack-badge">Inspecting hardware...</span>
+                    </div>
+                    <div id="test-input-banner" style="margin-top:8px; font-family:monospace; font-size:0.8rem; color:#ffd88c;"></div>
+                    <div id="audio-runtime-stats" style="margin-top:10px; font-family:monospace; font-size:0.82rem; color:#9da4b2;">
+                        XRUNs: 0 | Theoretical Buffer: -- ms | Measured Latency: Unmeasured | DSP Callback: -- &micro;s | MIDI: VOLTARA MIDI Controller
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 8: Looper, Backing Track SpeedTrainer, Metronome & WAV Recorder -->
+            <section id="tab-record" class="tab-pane">
+                <div class="studio-grid">
+                    <!-- Practice Guitar Looper -->
+                    <div class="recorder-card">
+                        <h3>🔁 Guitar Practice Looper (60s + Undo)</h3>
+                        <div style="display:flex; gap:8px; margin:12px 0;">
+                            <button id="looper-main-btn" class="big-action-btn" style="flex:2; margin-bottom:0; background:#2e7d32;">⏺️ REC / PLAY / OVERDUB</button>
+                            <button id="looper-stop-btn" class="small-btn" style="flex:1;">⏹️ Stop</button>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-bottom:12px;">
+                            <button id="looper-undo-btn" class="small-btn" style="flex:1;">↩️ Undo Layer</button>
+                            <button id="looper-clear-btn" class="small-btn" style="flex:1; border-color:#c0392b;">🗑️ Clear Loop</button>
+                        </div>
+                        <div class="meter-bar-bg" style="width:100%; height:14px; margin-bottom:8px;">
+                            <div class="meter-bar-fill" id="looper-progress-fill" style="background:#e5b158;"></div>
+                        </div>
+                        <div style="font-family:monospace; font-size:0.85rem; color:#ccc; margin-bottom:10px;">
+                            State: <span id="looper-state-lbl">EMPTY</span> | Length: <span id="looper-dur-lbl">0.0 s</span>
+                        </div>
+                        <label style="font-size:0.82rem;">Loop Playback Level: <span id="looper-lvl-val">85%</span></label>
+                        <input type="range" id="looper-lvl-slider" min="0" max="1.5" step="0.05" value="0.85" style="width:100%;">
+                    </div>
+
+                    <!-- Backing Track Player + SpeedTrainer -->
+                    <div class="recorder-card">
+                        <h3>🎵 Backing Track &amp; SpeedTrainer</h3>
+                        <button id="backing-load-btn" class="small-btn" style="width:100%; padding:10px; margin:10px 0;">📂 Load .WAV Backing Track...</button>
+                        <div id="backing-track-name" style="font-family:monospace; font-size:0.8rem; color:var(--accent-gold); margin-bottom:8px;">No Backing Track Loaded</div>
+                        <div style="display:flex; gap:8px; margin-bottom:10px;">
+                            <button id="backing-play-btn" class="big-action-btn" style="flex:2; margin-bottom:0;">▶️ Play / Pause</button>
+                            <button id="backing-restart-btn" class="small-btn" style="flex:1;">⏮️ Restart</button>
+                        </div>
+                        <label style="font-size:0.8rem;">Track Scrub: <span id="backing-time-lbl">0.0 s</span></label>
+                        <input type="range" id="backing-seek-slider" min="0" max="1" step="0.005" value="0" style="width:100%; margin-bottom:8px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                            <div>
+                                <label style="font-size:0.78rem;">Speed: <span id="backing-speed-val">1.00x</span></label>
+                                <input type="range" id="backing-speed-slider" min="0.5" max="1.5" step="0.05" value="1.0" style="width:100%;">
+                            </div>
+                            <div>
+                                <label style="font-size:0.78rem;">Volume: <span id="backing-gain-val">75%</span></label>
+                                <input type="range" id="backing-gain-slider" min="0" max="1.5" step="0.05" value="0.75" style="width:100%;">
+                            </div>
+                        </div>
+                        <label style="font-size:0.8rem; margin-top:8px; display:block;"><input type="checkbox" id="backing-loop-chk" checked> Loop Backing Track</label>
+                    </div>
+
+                    <!-- WAV Recorder (Processed vs Dry DI) -->
+                    <div class="recorder-card">
+                        <h3>⏺️ Studio WAV Recorder</h3>
+                        <label style="font-size:0.82rem; display:block; margin:8px 0;">
+                            <input type="checkbox" id="rec-dry-di-chk"> Record Raw Clean Guitar DI (for Re-Amping)
+                        </label>
+                        <button id="rec-btn" class="big-action-btn red">⏺️ Start Recording</button>
+                        <div class="rec-info" style="font-family:monospace; font-size:0.85rem; line-height:1.7;">
+                            <div>Status: <span id="rec-status">IDLE</span></div>
+                            <div>Time: <span id="rec-timer">00:00.0</span></div>
+                            <div>File: <span id="rec-path">/tmp/guitar_amp_recording.wav</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Metronome -->
+                    <div class="metronome-card">
+                        <h3>🥁 Metronome &amp; Tempo</h3>
+                        <button id="metro-btn" class="big-action-btn" style="margin-top:10px;">▶️ Start Metronome</button>
+                        <div class="metro-controls" style="display:flex; flex-direction:column; gap:10px;">
+                            <label>Tempo: <span id="bpm-val">120</span> BPM</label>
+                            <input type="range" id="bpm-slider" min="40" max="240" value="120">
+                            <label>Time Signature:</label>
+                            <select id="metro-beats" class="dark-sel">
+                                <option value="4">4/4 Standard</option>
+                                <option value="3">3/4 Waltz</option>
+                                <option value="2">2/4 March</option>
+                                <option value="6">6/8 Compound</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Persistent Studio Footer Bar (Mini Tuner + Quick Looper + Quick Rec + Quick Metro) -->
+        <footer id="studio-footer">
+            <div class="footer-tuner">
+                <span class="footer-label">TUNER:</span>
+                <span id="mini-tuner-note" class="mini-note">--</span>
+                <div class="mini-tuner-track"><div id="mini-tuner-dot" class="mini-tuner-dot"></div></div>
+                <span id="mini-tuner-hz" style="font-family:monospace; font-size:0.75rem; color:#9ba1ae; width:58px;">0.0 Hz</span>
+            </div>
+            <div class="footer-transport">
+                <button id="footer-loop-btn" class="small-btn" style="border-color:#2e7d32;">🔁 Loop: EMPTY</button>
+                <button id="footer-metro-btn" class="small-btn">▶️ Metro (120)</button>
+                <button id="footer-rec-btn" class="small-btn" style="border-color:#c0392b;">⏺️ Rec WAV</button>
+                <span id="footer-stats" style="font-family:monospace; font-size:0.75rem; color:#8b929e;">XRUNs: 0 | 5.3 ms</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
